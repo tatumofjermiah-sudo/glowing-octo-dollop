@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYCLE WORLD — A world that grows with your discipline</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="header">
+      <div id="title-block">
+        <h1>CYCLE WORLD</h1>
+        <p id="tagline">A world that grows every time you prove you can return to control.</p>
+      </div>
+      <div id="identity-display">
+        <span id="identity-text">Begin your first cycle to establish identity.</span>
+      </div>
+    </header>
+
+    <div id="main-layout">
+      <!-- Isometric world map -->
+      <div id="map-section">
+        <canvas id="world-canvas" width="700" height="480"></canvas>
+        <div id="map-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:#4a9eff"></span>Foundation 12h</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#4aff9e"></span>Control 24h</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#ffa04a"></span>Endurance 48h</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#b04aff"></span>Threshold 72h</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#ff4a4a"></span>Apex 144h</span>
+        </div>
+      </div>
+
+      <!-- Control panel -->
+      <div id="control-section">
+
+        <!-- Trial selection -->
+        <div id="trial-selection" class="panel">
+          <h2>Choose Your Trial</h2>
+          <p class="panel-subtitle">Select a duration to begin tracking cycles</p>
+          <div id="trial-buttons">
+            <button class="trial-btn" data-hours="12">
+              <span class="trial-hours">12h</span>
+              <span class="trial-info">
+                <span class="trial-name">Foundation</span>
+                <span class="trial-desc">Entry Level</span>
+              </span>
+              <span class="trial-cycles" id="cycles-12">0 cycles</span>
+            </button>
+            <button class="trial-btn" data-hours="24">
+              <span class="trial-hours">24h</span>
+              <span class="trial-info">
+                <span class="trial-name">Control</span>
+                <span class="trial-desc">Daily Mastery</span>
+              </span>
+              <span class="trial-cycles" id="cycles-24">0 cycles</span>
+            </button>
+            <button class="trial-btn" data-hours="48">
+              <span class="trial-hours">48h</span>
+              <span class="trial-info">
+                <span class="trial-name">Endurance</span>
+                <span class="trial-desc">Extended Control</span>
+              </span>
+              <span class="trial-cycles" id="cycles-48">0 cycles</span>
+            </button>
+            <button class="trial-btn" data-hours="72">
+              <span class="trial-hours">72h</span>
+              <span class="trial-info">
+                <span class="trial-name">Threshold</span>
+                <span class="trial-desc">Deep Discipline</span>
+              </span>
+              <span class="trial-cycles" id="cycles-72">0 cycles</span>
+            </button>
+            <button class="trial-btn" data-hours="144">
+              <span class="trial-hours">144h</span>
+              <span class="trial-info">
+                <span class="trial-name">Apex</span>
+                <span class="trial-desc">Ultimate Proof</span>
+              </span>
+              <span class="trial-cycles" id="cycles-144">0 cycles</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active cycle panel -->
+        <div id="active-cycle-panel" class="panel hidden">
+          <h2>Active Cycle</h2>
+          <div id="active-district-name"></div>
+          <div id="cycle-timer">
+            <div id="timer-display">00:00:00</div>
+            <div id="timer-target"></div>
+          </div>
+          <div id="progress-bar-container">
+            <div id="progress-bar"></div>
+          </div>
+          <div id="cycle-actions">
+            <button id="complete-cycle-btn" disabled>Complete Cycle</button>
+            <button id="abandon-cycle-btn">Abandon</button>
+          </div>
+          <p id="completion-note" class="note"></p>
+        </div>
+
+        <!-- Progression panel -->
+        <div id="progression-panel" class="panel">
+          <h2>Your Progression</h2>
+          <div id="district-progress-list"></div>
+        </div>
+
+      </div><!-- /control-section -->
+    </div><!-- /main-layout -->
+
+    <!-- 3-6-9 reference card -->
+    <div id="system-card" class="panel">
+      <h2>The 3–6–9 System</h2>
+      <div id="rank-grid">
+        <div class="rank-item">
+          <span class="rank-badge rank-unproven">1–2</span>
+          <span class="rank-label">Unproven</span>
+          <span class="rank-desc">Exposure — no rank yet</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-badge rank-gate">3</span>
+          <span class="rank-label">Third Gate</span>
+          <span class="rank-desc">First proof of repetition</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-badge rank-path">6</span>
+          <span class="rank-label">Sixth Path</span>
+          <span class="rank-desc">Pattern becoming consistent</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-badge rank-seal">9</span>
+          <span class="rank-label">Ninth Seal</span>
+          <span class="rank-desc">Behavior internalized</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /app -->
+
+  <script src="app.js"></script>
+</body>
+</html>
