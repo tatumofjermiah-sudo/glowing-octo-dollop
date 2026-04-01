@@ -1,0 +1,445 @@
+/* ============================================================
+   CYCLE WORLD — style.css
+   Dark-theme isometric discipline tracker
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:            #05050a;
+  --bg-panel:      #0d0d18;
+  --bg-border:     #1a1a2e;
+  --bg-hover:      #101020;
+
+  --text:          #e0e0f0;
+  --text-dim:      #8080a0;
+  --text-muted:    #40405a;
+
+  --accent:        #5858ff;
+  --accent-glow:   rgba(88, 88, 255, 0.35);
+
+  --d12:  #4a9eff;
+  --d24:  #4aff9e;
+  --d48:  #ffa04a;
+  --d72:  #b04aff;
+  --d144: #ff4a4a;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+#app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+/* ── HEADER ─────────────────────────────────────────────── */
+#header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--bg-border);
+  margin-bottom: 24px;
+}
+
+#title-block h1 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: 0.35em;
+  color: var(--text);
+}
+
+#tagline {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  margin-top: 5px;
+  font-style: italic;
+}
+
+#identity-display {
+  text-align: right;
+  max-width: 260px;
+}
+
+#identity-text {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+/* ── MAIN LAYOUT ────────────────────────────────────────── */
+#main-layout {
+  display: grid;
+  grid-template-columns: 700px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ── MAP ────────────────────────────────────────────────── */
+#map-section {
+  position: relative;
+}
+
+#world-canvas {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--bg-border);
+  border-radius: 10px;
+  background: #030306;
+  cursor: default;
+}
+
+#map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 10px;
+  padding: 0 4px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── CONTROL SECTION ────────────────────────────────────── */
+#control-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--bg-border);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.panel h2 {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.panel-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ── TRIAL BUTTONS ──────────────────────────────────────── */
+#trial-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trial-btn {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: 1px solid var(--bg-border);
+  border-radius: 7px;
+  padding: 10px 14px;
+  cursor: pointer;
+  color: var(--text);
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  width: 100%;
+}
+
+.trial-btn:hover {
+  border-color: var(--accent);
+  background: var(--bg-hover);
+}
+
+.trial-btn.running {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+  cursor: not-allowed;
+}
+
+.trial-hours {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.trial-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.trial-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.trial-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.trial-cycles {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Per-district hour color */
+.trial-btn[data-hours="12"]  .trial-hours { color: var(--d12); }
+.trial-btn[data-hours="24"]  .trial-hours { color: var(--d24); }
+.trial-btn[data-hours="48"]  .trial-hours { color: var(--d48); }
+.trial-btn[data-hours="72"]  .trial-hours { color: var(--d72); }
+.trial-btn[data-hours="144"] .trial-hours { color: var(--d144); }
+
+/* ── ACTIVE CYCLE PANEL ─────────────────────────────────── */
+#active-district-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+#cycle-timer {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+#timer-display {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s;
+}
+
+#timer-target {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+#progress-bar-container {
+  height: 3px;
+  background: var(--bg-border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+#progress-bar {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 1s linear;
+  width: 0%;
+}
+
+#cycle-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#complete-cycle-btn {
+  flex: 1;
+  padding: 9px 0;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+#complete-cycle-btn:disabled {
+  background: var(--bg-border);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+#complete-cycle-btn:not(:disabled):hover {
+  background: #6a6aff;
+  box-shadow: 0 0 18px var(--accent-glow);
+}
+
+#abandon-cycle-btn {
+  padding: 9px 14px;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--bg-border);
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+#abandon-cycle-btn:hover {
+  color: #ff6060;
+  border-color: #ff6060;
+}
+
+.note {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ── PROGRESSION PANEL ──────────────────────────────────── */
+#district-progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.dp-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.dp-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.dp-rank {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.dp-bar-wrap {
+  height: 3px;
+  background: var(--bg-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.dp-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.6s ease;
+}
+
+.dp-cycles {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* ── SYSTEM CARD ────────────────────────────────────────── */
+#system-card {
+  margin-top: 20px;
+}
+
+#rank-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.rank-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.rank-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.rank-unproven { background: #1a1a2e; color: var(--text-dim); border-color: var(--bg-border); }
+.rank-gate     { background: #1a2a1a; color: #4aff9e; border-color: #2a5a2a; }
+.rank-path     { background: #1a1a3a; color: var(--accent); border-color: #2a2a6a; }
+.rank-seal     { background: #2a1a1a; color: #ffd700; border-color: #6a4a00; box-shadow: 0 0 8px rgba(255,215,0,0.2); }
+
+.rank-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.rank-desc {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  #main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  #world-canvas {
+    max-width: 100%;
+    height: auto;
+  }
+
+  #rank-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  #header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #identity-display {
+    text-align: left;
+    max-width: 100%;
+  }
+
+  #rank-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
